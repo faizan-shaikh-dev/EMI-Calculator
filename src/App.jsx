@@ -1,11 +1,15 @@
 
-import React from 'react'
+import LoanForm from './components/LoanForm.jsx'
+import ResultsPanel from './components/ResultsPanel.jsx'
 
 const App = () => {
   return (
-    <div className='flex w-full h-screen justify-center items-center'>
-      <h1 className='text-center text-red-500 text-xl'>Hello</h1>
-    </div>
+    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto grid w-full max-w-6xl items-stretch gap-5 lg:grid-cols-2 lg:gap-7">
+        <LoanForm />
+        <ResultsPanel />
+      </div>
+    </main>
   )
 }
 
