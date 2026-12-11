@@ -1,16 +1,83 @@
-# React + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small, responsive loan calculator built with React, JavaScript, and Tailwind CSS. Enter a principal amount, annual interest rate, and tenure in months to see an estimated monthly EMI, total interest, and total repayment.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Calculates a monthly EMI using the loan principal, annual interest rate, and number of monthly payments.
+- Handles a 0% interest rate.
+- Shows field-specific messages for missing or invalid values.
+- Formats results as Indian rupees.
+- Adapts from a stacked layout on smaller screens to two columns on wider screens.
+- Runs entirely in the browser. It does not use a backend, API, or database.
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 20.19+ or 22.12+
+- npm
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Open the local address printed by Vite in the terminal.
+
+## Other commands
+
+```bash
+npm run build    # Create a production build in dist/
+npm run preview  # Preview the production build locally
+npm run lint     # Check the source with ESLint
+```
+
+## How the estimate works
+
+The annual percentage rate is converted to a monthly decimal rate:
+
+```text
+monthly rate = annual rate / 100 / 12
+```
+
+For a non-zero rate, the monthly installment uses the standard reducing-balance EMI formula:
+
+```text
+EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
+```
+
+Here, `P` is the principal, `r` is the monthly rate, and `n` is the tenure in months. At 0% interest, the calculator divides the principal evenly across the selected months.
+
+```text
+total payment = EMI × number of months
+total interest = total payment - principal
+```
+
+The calculation retains its full JavaScript precision. Displayed amounts are rounded to the nearest rupee. The result is an estimate and does not include lender fees, taxes, or other charges.
+
+## Validation
+
+- Loan amount must be greater than zero.
+- Annual interest rate must be zero or greater. Decimal rates are accepted.
+- Tenure must be a positive whole number of months.
+
+## Project structure
+
+```text
+src/
+├── components/
+│   ├── LoanForm.jsx       # Inputs and inline validation messages
+│   └── ResultsPanel.jsx   # Formatted estimate cards
+├── utils/
+│   └── loanCalculator.js  # Validation and EMI calculation
+├── App.jsx                # Shared form state and page layout
+├── index.css              # Tailwind import and global defaults
+└── main.jsx               # React entry point
+```
+
+## Main dependencies
+
+- React and React DOM
+- Vite
+- Tailwind CSS v4 with the Vite plugin
